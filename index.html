@@ -123,6 +123,9 @@ h3{font-size:19px}
 .mono{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
 .pill{display:inline-block;border-radius:10px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
 .pill.ok{background:var(--ok-bg);color:var(--ok)} .pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.swap{background:#efe3fb;color:#5b2a86}
+.chip small.sw{background:#5b2a86;color:#fff;border-radius:3px;padding:0 4px}
+.blk .swp{font-weight:700;color:#5b2a86}
 .pill.bad{background:var(--bad-bg);color:var(--bad)} .pill.info{background:var(--info-bg);color:var(--info)}
 .pill.plain{background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
 .batch{font-size:11.5px;font-weight:600;border-radius:3px;padding:1px 6px;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
@@ -228,7 +231,7 @@ button.chip:hover{border-color:var(--accent)}
 <section id="hero"></section>
 <main class="wrap" id="view"></main>
 <footer class="foot"><div class="wrap">
-  <span>Built from the Semester 3 (Batch 2025–27) and Semester 1 (Batch 2026–28) invigilation timetables, 30 Nov – 10 Dec 2026. Last updated 16 Nov 2026.</span>
+  <span>Built from the Semester 3 (Batch 2025–27) and Semester 1 (Batch 2026–28) invigilation timetables, 30 Nov – 10 Dec 2026. Last updated 1 Dec 2026 (includes swaps reported to us).</span>
   </div></footer>
 <div id="toast"></div>
 <script>
@@ -260,7 +263,7 @@ const RAW = [
   ['S3','12-02','Lang A Lit SL P1 (Malay)','NBGF|83','08:30-09:45',[['08:00-09:00','NURMUSHRIFAH*,MOHD AFIQ,NURUL HIDAYAH (LAB)'],['09:00-10:00','MARDZIAH*,NURUL AZMIRA,NUR HAZIYATI']]],
   ['S3','12-02','MAA HL P1','NBGF|74','14:30-16:30',[['14:00-15:25','RAJA NOOR HASNI*,SUBAIDAH,SAKEENA'],['15:20-16:45','NOR HASNI*,NORAINI,NURUL AISYA']]],
   ['S3','12-02','MAA SL P1','LR 33|34','14:30-16:00',[['14:00-15:10','MOHD ROSELY'],['15:05-16:15','NOOR ASYIKIN A']]],
-  ['S3','12-02','MAI HL P1','NB1F|69','14:30-16:30',[['14:00-15:25','NORA*,NURUL HANIM'],['15:20-16:45','DR AZLINDA,MAZWIYAN']]],
+  ['S3','12-02','MAI HL P1','NB1F|69','14:30-16:30',[['14:00-15:25','NORA*,NURUL HANIM'],['15:20-16:45','SURYANI,MAZWIYAN']]],
 
   ['S3','12-03','MAA HL P2','NBGF|74','08:30-10:30',[['08:00-09:25','NURUL AZMIRA*,SH SORAYA,SITI HABSAH'],['09:20-10:45','MOHD RAZIF*,MUSLIZA,NOOR FAIRUS']]],
   ['S3','12-03','MAA SL P2','LR 33|34','08:30-10:00',[['08:00-09:10','W SALEHATON'],['09:05-10:15','MOHD SYAFIQ AFFANDI']]],
@@ -313,7 +316,7 @@ const RAW = [
   ['S1','12-01','Physics HL P2','LR 35|32','14:30-16:00',[['14:00-15:10','MARDZIAH'],['15:05-16:15','DR FAZILA']]],
 
   ['S1','12-02','English B HL P1','Hall 78','08:30-10:00',[['08:00-09:10','AHMAD AKIF*,ARNILIZA,WARDAH SYAHIRAH'],['09:05-10:15','KAMARIAH*,MAZLINA,SITI MARYANI']]],
-  ['S1','12-02','English B SL P1','LR 38|24','08:30-09:45',[['08:00-09:00','SURYANI'],['09:00-10:00','WAN HAFIZI']]],
+  ['S1','12-02','English B SL P1','LR 38|24','08:30-09:45',[['08:00-09:00','DR AZLINDA'],['09:00-10:00','WAN HAFIZI']]],
   ['S1','12-02','English B HL P2 (Reading)','Hall 78','11:30-12:30',[['11:00-12:45','NOR AIDA*,NUR ASHIKIN Z,NURHAZZIMAH']]],
   ['S1','12-02','English B SL P2 (Reading)','LR 38|24','11:30-12:30',[['11:00-12:45','NOR SYAZANA']]],
 
@@ -363,6 +366,16 @@ RAW.forEach((r, i) => {
     ex.shifts.push(sh);
   });
   EXAMS.push(ex);
+});
+
+/* ---------- swaps reported after the official timetable (names in RAW are already the new ones) ---------- */
+const SWAPS = [
+  { date: '12-02', subject: 'English B SL P1', win: '08:00-09:00', now: 'DR AZLINDA', was: 'SURYANI', with: 'MAI HL P1, 3:20–4:45 pm' },
+  { date: '12-02', subject: 'MAI HL P1', win: '15:20-16:45', now: 'SURYANI', was: 'DR AZLINDA', with: 'English B SL P1, 8:00–9:00 am' }
+];
+SWAPS.forEach(s => {
+  const d = DUTIES.find(x => x.date.endsWith(s.date) && x.exam.subject === s.subject && x.win === s.win && x.name === s.now);
+  if (d) d.swap = s; else console.warn('Swap not matched', s);
 });
 
 /* ---------- names: aliases and lookups ---------- */
@@ -455,7 +468,7 @@ function dutyLine(d, o) {
     '<span class="mono">' + fwin(d.win) + '</span><span class="ds">' + esc(d.exam.subject) + '</span><span class="dv">' + esc(venueTxt(d.exam)) + '</span></div>';
 }
 function roleTags(d) {
-  return bTag(d.exam.batch) + (d.chief ? ' <span class="pill info">Chief invigilator</span>' : '') + (d.tag ? ' <span class="pill plain">' + d.tag + '</span>' : '');
+  return bTag(d.exam.batch) + (d.chief ? ' <span class="pill info">Chief invigilator</span>' : '') + (d.tag ? ' <span class="pill plain">' + d.tag + '</span>' : '') + (d.swap ? ' <span class="pill swap">Swapped · was ' + esc(d.swap.was) + '</span>' : '');
 }
 const clashIds = () => new Set(findClashes().flatMap(c => [c.a.id, c.b.id]));
 
@@ -609,7 +622,7 @@ function chipHtml(d, q, cids) {
   const n = who(d), hit = q && (n + ' ' + d.name).toLowerCase().includes(q);
   const cls = 'chip' + (d.chief ? ' chief' : '') + (cids.has(d.id) ? ' clash' : '') + (hit ? ' hit' : '');
   const title = d.name !== n ? 'Printed as ' + d.name : '';
-  return '<button class="' + cls + '" data-act="who" data-name="' + esc(n) + '"' + (title ? ' title="' + esc(title) + '"' : '') + '>' + esc(n) + (d.chief ? '<small>K</small>' : '') + (d.tag ? '<small>' + d.tag + '</small>' : '') + '</button>';
+  return '<button class="' + cls + '" data-act="who" data-name="' + esc(n) + '"' + (title ? ' title="' + esc(title) + '"' : '') + '>' + esc(n) + (d.chief ? '<small>K</small>' : '') + (d.tag ? '<small>' + d.tag + '</small>' : '') + (d.swap ? '<small class="sw" title="Swapped, was ' + esc(d.swap.was) + '">Swapped</small>' : '') + '</button>';
 }
 function rosterListHtml() {
   const q = S.q.trim().toLowerCase(), cids = clashIds();
@@ -730,7 +743,7 @@ function timetableGrid(name, list, cids) {
     const ds = list.filter(d => d.date === dt).sort((a, b) => a.start - b.start);
     return '<div class="tt-col">' + lanes(ds).map(o => {
       const d = o.d, top = (d.start - T0) / 30 * RH, h = (d.end - d.start) / 30 * RH, w = 100 / o.n;
-      return '<button class="blk ' + d.exam.batch + (d.chief ? ' chief' : '') + (cids.has(d.id) ? ' clash' : '') + '" style="top:' + top + 'px;height:' + h + 'px;left:calc(' + (o.l * w) + '% + 2px);width:calc(' + w + '% - 4px)" data-act="findSwap" data-name="' + esc(name) + '" data-id="' + d.id + '" title="' + esc(d.exam.subject + ' · ' + fwin(d.win) + ' · ' + venueTxt(d.exam) + (d.chief ? ' · Chief invigilator' : '') + ' · Tap to find a swap') + '"><b>' + esc(d.exam.subject) + '</b><span>' + fwin(d.win) + '</span><span>' + esc(d.exam.venue) + '</span></button>';
+      return '<button class="blk ' + d.exam.batch + (d.chief ? ' chief' : '') + (cids.has(d.id) ? ' clash' : '') + '" style="top:' + top + 'px;height:' + h + 'px;left:calc(' + (o.l * w) + '% + 2px);width:calc(' + w + '% - 4px)" data-act="findSwap" data-name="' + esc(name) + '" data-id="' + d.id + '" title="' + esc(d.exam.subject + ' · ' + fwin(d.win) + ' · ' + venueTxt(d.exam) + (d.chief ? ' · Chief invigilator' : '') + (d.swap ? ' · Swapped, was ' + d.swap.was : '') + ' · Tap to find a swap') + '"><b>' + esc(d.exam.subject) + '</b><span>' + fwin(d.win) + '</span><span>' + esc(d.exam.venue) + '</span>' + (d.swap ? '<span class="swp">Swapped</span>' : '') + '</button>';
     }).join('') + '</div>';
   }).join('');
   return '<div class="tt-scroll"><div class="tt"><div class="tt-head"><div></div><div class="tt-days">' + days.map(dt => { const p = fmtDate(dt).split(' '); return '<div class="tt-dh"><b>' + p[0] + '</b>' + p[1] + ' ' + p[2] + '</div>'; }).join('') + '</div></div>' +
@@ -772,6 +785,7 @@ function timetableText(name) {
     const lines = ['*' + fmtDate(d.date) + ' | ' + fwin(d.win) + '*', '| ' + ex.subject, '| ' + ex.venue, '| ' + (ex.nos ? ex.nos + ' students (' + sem + ')' : sem)];
     if (d.chief) lines.push('| Chief invigilator');
     if (d.tag) lines.push('| ' + d.tag);
+           if (d.swap) lines.push('| Swapped (was ' + d.swap.was + ')');
     return lines.join('\n');
   });
   return '*Invigilation duties:*\n*' + name + '*\n\n' + blocks.join('\n\n');
