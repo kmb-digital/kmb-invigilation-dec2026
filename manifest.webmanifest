@@ -1,0 +1,37 @@
+{
+  "name": "KMB Invigilation Desk",
+  "short_name": "KMB Invigilation",
+  "description": "Semak tugas invigilation dan rakan untuk tukar tugas, Dis 2026.",
+  "id": "/kmb-invigilation-dec2026/",
+  "start_url": "/kmb-invigilation-dec2026/",
+  "scope": "/kmb-invigilation-dec2026/",
+  "display": "standalone",
+  "background_color": "#14274E",
+  "theme_color": "#14274E",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
