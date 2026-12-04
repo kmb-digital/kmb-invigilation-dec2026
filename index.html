@@ -262,7 +262,7 @@ const RAW = [
   ['S3','12-01','Chemistry HL P2','Hall 67','08:30-11:00',[['08:00-09:40','AZHANA*,JULIANA'],['09:35-11:15','DR FAZLINDA*,DR NURJANAH']]],
   ['S3','12-01','Chemistry SL P2','LR 33|31','08:30-10:00',[['08:00-09:10','JEREMIAH D'],['09:05-10:15','SURYANI']]],
   ['S3','12-01','ESS SL P2','NB1F|60','08:30-10:30',[['08:00-09:25','WAN HAFIZI*,NOR SYAZANA'],['09:20-10:45','NOR AZIZAH*,DR MOHAMMAD SHIHAM']]],
-  ['S3','12-01','Chemistry HL P1','Hall 67','14:30-16:30',[['14:00-15:25','MUHAMAD AZHA*,ROSLINDAWATI'],['15:20-16:45','MARIAM NABILAH*,NAZLIAH']]],
+  ['S3','12-01','Chemistry HL P1','Hall 67','14:30-16:30',[['14:00-15:25','MUHAMAD AZHA*,ROSLINDAWATI'],['15:20-16:45','MARIAM NABILAH*,AHMAD AKIF']]],
   ['S3','12-01','Chemistry SL P1','LR 33|31','14:30-16:00',[['14:00-15:10','AZLINAWATY'],['15:05-16:15','NUR HAZIYATI']]],
   ['S3','12-01','ESS SL P1','NB1F|60','14:30-15:30',[['14:00-15:45','NORMALA*,NOOR AIN']]],
 
@@ -287,7 +287,7 @@ const RAW = [
 
   ['S3','12-07','Economics HL P2','NB1F|56','08:30-10:15',[['08:00-09:15','MOHD RAZIF*,SITI HABSAH'],['09:15-10:30','MAZLINA*,NOR HIDAYAH']]],
   ['S3','12-07','Economics SL P2','LR 33|35','08:30-10:15',[['08:00-09:15','W SALEHATON'],['09:15-10:30','NURMUSHRIFAH']]],
-  ['S3','12-07','Biology HL P1','NBGF|37','14:30-16:30',[['14:00-15:25','NOOR FAIRUS'],['15:20-16:45','AHMAD AKIF']]],
+  ['S3','12-07','Biology HL P1','NBGF|37','14:30-16:30',[['14:00-15:25','NOOR FAIRUS'],['15:20-16:45','NAZLIAH']]],
   ['S3','12-07','Biology SL P1','LR 33|29','14:30-16:00',[['14:00-15:10','MOHD SYAFIQ AFFANDI'],['15:05-16:15','NORHAIZA']]],
   ['S3','12-07','Physics HL P1','LR 39|31','14:30-16:30',[['14:00-15:25','SH SORAYA'],['15:20-16:45','SURYANI']]],
   ['S3','12-07','Physics SL P1','LR 35|20','14:30-16:00',[['14:00-15:10','MUHAMMAD AZRI'],['15:05-16:15','TENGKU HUSNA']]],
@@ -380,7 +380,9 @@ const SWAPS = [
   { date: '12-02', subject: 'English B SL P1', win: '08:00-09:00', now: 'DR AZLINDA', was: 'SURYANI', with: 'MAI HL P1, 3:20–4:45 pm' },
   { date: '12-02', subject: 'MAI HL P1', win: '15:20-16:45', now: 'SURYANI', was: 'DR AZLINDA', with: 'English B SL P1, 8:00–9:00 am' },
   { date: '12-07', subject: 'Physics HL P1', win: '15:20-16:45', now: 'SURYANI', was: 'KAMARIAH', with: 'Biology HL P2, 9:35–11:15 am' },
-  { date: '12-08', subject: 'Biology HL P2', win: '09:35-11:15', now: 'KAMARIAH', was: 'SURYANI', with: 'Physics HL P1, 3:20–4:45 pm' }
+  { date: '12-08', subject: 'Biology HL P2', win: '09:35-11:15', now: 'KAMARIAH', was: 'SURYANI', with: 'Physics HL P1, 3:20–4:45 pm' },
+  { date: '12-01', subject: 'Chemistry HL P1', win: '15:20-16:45', now: 'AHMAD AKIF', was: 'NAZLIAH', with: 'Biology HL P1, 7 Dec 3:20–4:45 pm' },
+  { date: '12-07', subject: 'Biology HL P1', win: '15:20-16:45', now: 'NAZLIAH', was: 'AHMAD AKIF', with: 'Chemistry HL P1, 1 Dec 3:20–4:45 pm' }
 ];
 SWAPS.forEach(s => {
   const d = DUTIES.find(x => x.date.endsWith(s.date) && x.exam.subject === s.subject && x.win === s.win && x.name === s.now);
