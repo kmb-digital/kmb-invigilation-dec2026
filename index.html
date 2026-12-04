@@ -238,7 +238,7 @@ button.chip:hover{border-color:var(--accent)}
 <section id="hero"></section>
 <main class="wrap" id="view"></main>
 <footer class="foot"><div class="wrap">
-  <span>Built from the Semester 3 (Batch 2025–27) and Semester 1 (Batch 2026–28) invigilation timetables, 30 Nov – 10 Dec 2026. Last updated 1 Dec 2026 (includes swaps reported to us).</span>
+  <span>Built from the Semester 3 (Batch 2025–27) and Semester 1 (Batch 2026–28) invigilation timetables, 30 Nov – 10 Dec 2026. Last updated 4 Dec 2026 (includes swaps reported to us).</span>
   </div></footer>
 <div id="toast"></div>
 <script>
@@ -289,10 +289,10 @@ const RAW = [
   ['S3','12-07','Economics SL P2','LR 33|35','08:30-10:15',[['08:00-09:15','W SALEHATON'],['09:15-10:30','NURMUSHRIFAH']]],
   ['S3','12-07','Biology HL P1','NBGF|37','14:30-16:30',[['14:00-15:25','NOOR FAIRUS'],['15:20-16:45','AHMAD AKIF']]],
   ['S3','12-07','Biology SL P1','LR 33|29','14:30-16:00',[['14:00-15:10','MOHD SYAFIQ AFFANDI'],['15:05-16:15','NORHAIZA']]],
-  ['S3','12-07','Physics HL P1','LR 39|31','14:30-16:30',[['14:00-15:25','SH SORAYA'],['15:20-16:45','KAMARIAH']]],
+  ['S3','12-07','Physics HL P1','LR 39|31','14:30-16:30',[['14:00-15:25','SH SORAYA'],['15:20-16:45','SURYANI']]],
   ['S3','12-07','Physics SL P1','LR 35|20','14:30-16:00',[['14:00-15:10','MUHAMMAD AZRI'],['15:05-16:15','TENGKU HUSNA']]],
 
-  ['S3','12-08','Biology HL P2','NBGF|37','08:30-11:00',[['08:00-09:40','MAZWIYAN'],['09:35-11:15','SURIYANI']]],
+  ['S3','12-08','Biology HL P2','NBGF|37','08:30-11:00',[['08:00-09:40','MAZWIYAN'],['09:35-11:15','KAMARIAH']]],
   ['S3','12-08','Biology SL P2','LR 33|29','08:30-10:00',[['08:00-09:10','FAIZAL HASNUL'],['09:05-10:15','NOR HASNI']]],
   ['S3','12-08','Physics HL P2','LR 39|31','08:30-11:00',[['08:00-09:40','WAN HAFIZI'],['09:35-11:15','MUSLIZA']]],
   ['S3','12-08','Physics SL P2','LR 35|20','08:30-10:00',[['08:00-09:10','JOHAINA'],['09:05-10:15','MARIAM NABILAH']]],
@@ -378,7 +378,9 @@ RAW.forEach((r, i) => {
 /* ---------- swaps reported after the official timetable (names in RAW are already the new ones) ---------- */
 const SWAPS = [
   { date: '12-02', subject: 'English B SL P1', win: '08:00-09:00', now: 'DR AZLINDA', was: 'SURYANI', with: 'MAI HL P1, 3:20–4:45 pm' },
-  { date: '12-02', subject: 'MAI HL P1', win: '15:20-16:45', now: 'SURYANI', was: 'DR AZLINDA', with: 'English B SL P1, 8:00–9:00 am' }
+  { date: '12-02', subject: 'MAI HL P1', win: '15:20-16:45', now: 'SURYANI', was: 'DR AZLINDA', with: 'English B SL P1, 8:00–9:00 am' },
+  { date: '12-07', subject: 'Physics HL P1', win: '15:20-16:45', now: 'SURYANI', was: 'KAMARIAH', with: 'Biology HL P2, 9:35–11:15 am' },
+  { date: '12-08', subject: 'Biology HL P2', win: '09:35-11:15', now: 'KAMARIAH', was: 'SURYANI', with: 'Physics HL P1, 3:20–4:45 pm' }
 ];
 SWAPS.forEach(s => {
   const d = DUTIES.find(x => x.date.endsWith(s.date) && x.exam.subject === s.subject && x.win === s.win && x.name === s.now);
